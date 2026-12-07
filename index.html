@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joyeux anniversaire, mon amour</title>
+<meta name="claude:search" content="Carte d'anniversaire romantique faite avec du code, en français. Un éditeur de code écrit tout seul un programme d'anniversaire ; en appuyant sur Exécuter, une lettre d'amour s'ouvre avec un cœur et des confettis colorés. Style éditeur sombre avec accents rose et doré, comme une carte de vœux pour développeurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Caveat:wght@600;700&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Hecho por Cristian Esteban Rodríguez, 7 de diciembre de 2026
+   IDEA: un editor de código que "compila" el amor y abre una carta
+   COLOUR+TYPE: ciruela profundo, rosa, dorado; JetBrains Mono + Caveat */
+:root{color-scheme:light dark;--bg:light-dark(#fbeef3,#1a0f1c);--ink:light-dark(#2a1426,#f6e8f0);--ed:#1d1220;--edl:#2a1b2e;--rose:#ff5c8a;--gold:#ffc857;--mint:#7ee0c3;--lav:#b59cff;--mute:#9c86a3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);display:grid;place-items:center;gap:28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band">
+<style>
+h1{font:700 clamp(36px,7vw,56px)/1.05 Caveat,cursive;margin:0;text-align:center;text-wrap:balance;color:var(--rose)}
+.win{width:min(760px,100%);background:var(--ed);border-radius:16px;box-shadow:0 24px 60px -20px #0009,0 0 0 1px #ffffff14;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--edl);color:var(--mute);font:13px JetBrains Mono,monospace}
+.dot{width:12px;height:12px;border-radius:50%}
+.bar span:last-child{margin-left:auto}
+pre{margin:0;padding:20px clamp(14px,3vw,24px);min-height:300px;font:clamp(13px,2.4vw,15px)/1.7 JetBrains Mono,monospace;color:#eadcf0;white-space:pre-wrap;overflow-wrap:anywhere}
+.k{color:var(--rose)}.s{color:var(--gold)}.f{color:var(--mint)}.c{color:var(--mute);font-style:italic}.n{color:var(--lav)}
+.cur{display:inline-block;width:.6em;height:1.1em;background:var(--rose);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;background:var(--edl);border-top:1px solid #ffffff10}
+.out{font:13px JetBrains Mono,monospace;color:var(--mint);flex:1 1 200px}
+button{font:700 16px Figtree,sans-serif;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--rose);color:#fff;cursor:pointer;box-shadow:0 6px 18px -6px var(--rose)}
+button:disabled{opacity:.45;cursor:default;box-shadow:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ghost{background:transparent;color:var(--mute);box-shadow:none;border:1px solid #ffffff22}
+</style>
+<h1>Un programme rien que pour toi</h1>
+<div class="win" aria-label="Éditeur de code">
+  <div class="bar"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i><span>anniversaire.js · modifié le 07/12/2026</span></div>
+  <pre id="code" aria-live="polite"></pre>
+  <div class="foot">
+    <div class="out" id="out">&gt; écriture du code avec amour…</div>
+    <button class="ghost" id="skip">Passer</button>
+    <button id="run" disabled>▶ Exécuter</button>
+  </div>
+</div>
+
+<style>
+.card{width:min(620px,100%);position:relative;background:light-dark(#fff,#2a1730);border-radius:20px;padding:clamp(28px,5vw,48px);box-shadow:0 30px 70px -25px #ff5c8a66,0 0 0 1px light-dark(#f3c6d6,#ffffff14);display:none;text-align:center}
+.card.on{display:block;animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.card svg{width:110px;height:100px;margin:-80px auto 8px;display:block;filter:drop-shadow(0 10px 14px #ff5c8a66)}
+.card h2{font:700 clamp(38px,7vw,52px)/1.05 Caveat,cursive;margin:0 0 14px;color:var(--rose);text-wrap:balance}
+.card p{font:600 clamp(21px,3.6vw,25px)/1.4 Caveat,cursive;margin:0 0 14px;max-width:60ch;margin-inline:auto}
+.firma{color:var(--rose);margin-top:18px!important}
+.tag{font:13px JetBrains Mono,monospace;color:var(--mute);margin-top:22px}
+</style>
+<section class="card" id="card" aria-live="polite">
+  <svg viewBox="0 0 110 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb0"/><stop offset="1" stop-color="#e0306a"/></linearGradient></defs><path d="M55 92 C20 66 4 48 4 28 4 13 16 4 29 4c11 0 20 6 26 16C61 10 70 4 81 4c13 0 25 9 25 24 0 20-16 38-51 64z" fill="url(#g)"/><ellipse cx="30" cy="24" rx="10" ry="6" fill="#fff" opacity=".45" transform="rotate(-30 30 24)"/></svg>
+  <h2>Joyeux anniversaire, mon amour !</h2>
+  <p>Aujourd'hui, le monde fête le jour où tu es arrivé, et moi je fête la chance de t'avoir.</p>
+  <p>Tu es ma constante préférée : celle qui ne change pas, même quand tout le reste plante. Avec toi, même les bugs de la vie ont une solution.</p>
+  <p>Merci pour ta patience, ton rire et tout ce que tu m'apprends. Que cette nouvelle année te rende au centuple tout le bonheur que tu donnes.</p>
+  <p class="firma">Je t'aime aujourd'hui et à chaque itération. ❤<br>— Cristian</p>
+  <div class="tag">// 7 décembre 2026<br>// processus terminé avec le code 0 : amour infini</div>
+</section>
+</main>
+
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+
+<script>
+{
+const lines=[
+['c','// Joyeux anniversaire 🎂 — codé par Cristian\n'],
+['c','// écrit le 7 décembre 2026, rien que pour toi\n'],
+['k','const '],['','amour = {\n'],
+['','  prenom: '],['s','"mon amour"'],['',',\n'],
+['','  age: '],['n','"plus beau chaque année"'],['',',\n'],
+['','  sourire: '],['n','Infinity'],['',',\n'],
+['','  endroitPrefere: '],['s','"à tes côtés"'],['','\n};\n\n'],
+['k','function '],['f','celebrer'],['','(personne) {\n'],
+['k','  while '],['','(personne.'],['f','existe'],['','()) {\n'],
+['','    moi.'],['f','aimer'],['','(personne);\n'],
+['','  }\n}\n\n'],
+['f','celebrer'],['','(amour); '],['c','// exécute pour ouvrir ton cadeau ↓']
+];
+const pre=document.getElementById('code'),out=document.getElementById('out'),run=document.getElementById('run'),skip=document.getElementById('skip'),card=document.getElementById('card');
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let li=0,ci=0,html='',timer=null,done=false;
+const render=(extra='')=>{pre.innerHTML=html+extra+'<span class="cur"></span>'};
+function finish(){
+  if(done)return;done=true;clearTimeout(timer);
+  html=lines.map(([c,t])=>c?`<span class="${c}">${esc(t)}</span>`:esc(t)).join('');
+  render();run.disabled=false;skip.style.display='none';
+  out.textContent='> prêt. compilé sans erreurs ✓';
+}
+function step(){
+  if(li>=lines.length)return finish();
+  const [c,t]=lines[li];
+  ci++;
+  const part=esc(t.slice(0,ci));
+  if(ci>=t.length){html+=c?`<span class="${c}">${esc(t)}</span>`:esc(t);li++;ci=0;render()}
+  else render(c?`<span class="${c}">${part}</span>`:part);
+  const ch=t[ci-1]||'';
+  timer=setTimeout(step,ch==='\n'?140:22+Math.random()*38);
+}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+reduce?finish():step();
+skip.onclick=finish;
+
+const cv=document.getElementById('fx'),ctx=cv.getContext('2d');
+let parts=[],raf=null;
+const cols=['#e40303','#ff8c00','#ffed00','#008026','#004dff','#750787','#ff5c8a','#ffc857'];
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+const ro=new ResizeObserver(size);ro.observe(document.body);size();
+function heart(x,y,s,c){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x,y+s*.3);ctx.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);ctx.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);ctx.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);ctx.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);ctx.fill()}
+function burst(){
+  const W=innerWidth;
+  for(let i=0;i<160;i++)parts.push({x:W/2+(Math.random()-.5)*W*.3,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],h:Math.random()<.3,s:6+Math.random()*10,life:0});
+  if(!raf)loop();
+}
+function loop(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.y<innerHeight+40&&p.life<400);
+  for(const p of parts){
+    p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;
+    if(p.h)heart(p.x,p.y,p.s*1.4,p.c);
+    else{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()}
+  }
+  raf=parts.length?requestAnimationFrame(loop):null;
+}
+run.onclick=()=>{
+  out.textContent='> celebrer(amour) … exécution pour toujours ❤';
+  card.classList.add('on');
+  run.textContent='❤ Encore';
+  if(!reduce)burst();
+  setTimeout(()=>card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}),120);
+};
+}
+</script>
+</body>
+</html>
